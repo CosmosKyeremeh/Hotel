@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome to Grace Vil Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+    }
+
+    body, h1, h2, li, a, span, .section-title {
+      color: #FFD700 !important;
+    }
+
+    nav.navbar {
+      background-color: #000 !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+
+    .dropdown-toggle-sidebar {
+      background-color: #222;
+      border: none;
+      color: #FFD700;
+      padding: 6px 12px;
+      font-size: 1rem;
+      border-radius: 4px;
+    }
+
+    .dropdown-toggle-sidebar:hover {
+      background-color: #000;
+    }
+
+    .offcanvas {
+      background-color: #1c1c1c;
+      color: #FFD700;
+    }
+
+    .offcanvas-title {
+      color: #FFD700;
+    }
+
+    .offcanvas-body .nav-link {
+      color: #FFD700;
+      font-size: 1.1rem;
+      padding: 10px 15px;
+      transition: background 0.2s ease;
+    }
+
+    .offcanvas-body .nav-link:hover {
+      background-color: #333;
+      border-radius: 5px;
+    }
+
+   .hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0; /* put video below everything */
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
+  z-index: 1; /* slight overlay, if needed */
+}
+
+#welcome-text {
+  z-index: 2;
+  position: relative;
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #FFD700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+
+    .content-below {
+      background-color: #000;
+      padding: 80px 20px 40px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .section-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.2rem;
+    }
+
+    ul li::before {
+      content: "✔️ ";
+      margin-right: 8px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 15px;
+      border-top: 1px solid #444;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <button class="dropdown-toggle-sidebar" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+      ☰ Menu
+    </button>
+    <a class="navbar-brand ms-3" href="#">Grace Vil Hotel</a>
+    <div class="ms-auto">
+      <span class="navbar-text me-3">Hello, {{ username }}!</span>
+      <a href="{{ url_for('my_bookings') }}" class="btn btn-outline-light btn-sm me-2">My Bookings</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Sidebar Offcanvas -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="sidebarLabel">Explore</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('rooms') }}">🏨 Rooms</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('restaurant') }}">🍽️ Restaurant</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('gym') }}">🏋️ Gym</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('bar') }}">🍸 Bar</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('gallery') }}">🖼️ Gallery</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Hero Section with Background Video -->
+<!-- Hero Section with Background Video -->
+<section class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/6467638-uhd_4096_2160_25fps.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="video-overlay"></div>
+  <h1 id="welcome-text"></h1>
+</section>
+<!-- Hero Section with Background Video -->
+<section class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/6467638-uhd_4096_2160_25fps.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="video-overlay"></div>
+  <h1 id="welcome-text"></h1>
+</section>
+
+
+<!-- Content Below Hero -->
+<section class="content-below container">
+  <h2 class="section-title">🌟 Our Services</h2>
+  <ul>
+    <li>24/7 Room Service</li>
+    <li>Spa & Wellness Center</li>
+    <li>Free Wi-Fi throughout the hotel</li>
+    <li>Swimming Pool & Gym</li>
+    <li>Conference and Event Rooms</li>
+  </ul>
+
+  <footer>
+    &copy; 2025 Grace Vista Hotel. All Rights Reserved.
+  </footer>
+</section>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const text = "Welcome to Grace Vista Hotel";
+  const target = document.getElementById("welcome-text");
+
+  function startTyping() {
+    let index = 0;
+    target.innerHTML = "";
+
+    function typeLetter() {
+      if (index < text.length) {
+        target.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeLetter, 100);
+      } else {
+        setTimeout(() => {
+          target.innerHTML = "";
+          setTimeout(startTyping, 2000);
+        }, 2500);
+      }
+    }
+
+    typeLetter();
+  }
+
+  window.onload = startTyping;
+</script>
+
+</body>
+</html>

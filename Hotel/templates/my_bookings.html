@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings - Grace Vista Hotel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #FFD700;
+        }
+
+        .container {
+            margin-top: 60px;
+        }
+
+        h2 {
+            color: #FFD700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .booking-card {
+            background-color: #1a1a1a;
+            border-left: 5px solid #FFD700;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-cancel {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+        }
+
+        .btn-cancel:hover {
+            background-color: #c82333;
+            color: #FFD700;
+        }
+
+        .alert {
+            background-color: #333;
+            border: 1px solid #FFD700;
+            color: #FFD700;
+        }
+
+        nav.navbar {
+            background-color: #000 !important;
+        }
+
+        .navbar-brand,
+        .btn-outline-light,
+        .btn-close {
+            color: #FFD700 !important;
+            border-color: #FFD700 !important;
+        }
+
+        .btn-outline-light:hover {
+            background-color: #FFD700 !important;
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Grace Vista Hotel</a>
+    <div>
+      <a href="{{ url_for('customer_dashboard') }}" class="btn btn-outline-light btn-sm">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <h2>📅 My Bookings</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% for booking in bookings %}
+        <div class="booking-card">
+            <h5>{{ booking.room_type|capitalize }} Room</h5>
+            <p><strong>Check-in:</strong> {{ booking.checkin }} | <strong>Check-out:</strong> {{ booking.checkout }}</p>
+            <p><strong>Status:</strong> {{ booking.status }}</p>
+            <a href="{{ url_for('payment', booking_id=booking._id) }}" class="btn btn-warning btn-sm">
+  Pay Now
+</a>
+
+        </div>
+    {% else %}
+        <p class="text-center">No bookings yet.</p>
+    {% endfor %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

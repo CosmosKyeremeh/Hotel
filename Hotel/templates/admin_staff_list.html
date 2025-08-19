@@ -1,0 +1,15 @@
+<!-- templates/admin_staff_list.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Staff List</title>
+</head>
+<body>
+  <h1>All Staff</h1>
+  <ul>
+    {% for person in staff %}
+      <li>{{ person.username }} - {{ person.role }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

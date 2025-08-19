@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Receipt - Grace Vista Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #000;
+      color: #FFD700;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px;
+    }
+    .receipt-container {
+      background: #111;
+      border: 1px solid #FFD700;
+      padding: 40px;
+      max-width: 700px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+    }
+    .hotel-name {
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .details-table td {
+      padding: 8px 4px;
+    }
+    .label {
+      font-weight: bold;
+    }
+    .divider {
+      border-top: 2px dashed #FFD700;
+      margin: 30px 0;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 40px;
+      color: #ccc;
+    }
+    .qr {
+      display: block;
+      margin: 20px auto 0;
+      width: 120px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="receipt-container">
+  <div class="receipt-header">
+    <div class="hotel-name">Grace Vista Hotel</div>
+    <div>Official Payment Receipt</div>
+  </div>
+
+  <table class="table text-light details-table">
+    <tr>
+      <td class="label">Receipt No:</td>
+      <td>#{{ receipt_id }}</td>
+      <td class="label">Date:</td>
+      <td>{{ timestamp }}</td>
+    </tr>
+    <tr>
+      <td class="label">Guest Name:</td>
+      <td>{{ booking.name }}</td>
+      <td class="label">Email:</td>
+      <td>{{ booking.email }}</td>
+    </tr>
+    <tr>
+      <td class="label">Phone:</td>
+      <td>{{ booking.phone }}</td>
+      <td class="label">Payment Method:</td>
+      <td>{{ payment_method|capitalize }}</td>
+    </tr>
+  </table>
+
+  <div class="divider"></div>
+
+  <h5>Booking Details</h5>
+  <table class="table text-light details-table">
+    <tr>
+      <td class="label">Room Type:</td>
+      <td>{{ booking.room_type|capitalize }}</td>
+      <td class="label">Room No:</td>
+      <td>{{ room_number }}</td>
+    </tr>
+    <tr>
+      <td class="label">Check-in:</td>
+      <td>{{ booking.checkin }}</td>
+      <td class="label">Check-out:</td>
+      <td>{{ booking.checkout }}</td>
+    </tr>
+    <tr>
+      <td class="label">Nights:</td>
+      <td>{{ nights }}</td>
+      <td class="label">Price per Night:</td>
+      <td>${{ price_per_night }}</td>
+    </tr>
+  </table>
+
+  <div class="divider"></div>
+
+  <h5>Total Paid</h5>
+  <table class="table text-light details-table">
+    <tr>
+      <td class="label">Subtotal:</td>
+      <td>${{ subtotal }}</td>
+      <td class="label">Tax (10%):</td>
+      <td>${{ tax }}</td>
+    </tr>
+    <tr>
+      <td class="label">Grand Total:</td>
+      <td colspan="3"><strong>${{ total }}</strong></td>
+    </tr>
+  </table>
+
+  <!-- ✅ Dynamically rendered QR Code -->
+  <img src="data:image/png;base64,{{ qr_image }}" alt="QR Code" class="qr">
+
+  <div class="footer">
+    Thank you for choosing Grace Vista Hotel. We look forward to hosting you again!<br>
+    Powered by GraceTech Hospitality Systems.
+  </div>
+</div>
+
+</body>
+</html>

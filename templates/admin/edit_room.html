@@ -1,0 +1,80 @@
+<!-- templates/admin_edit_room.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Room - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+    <div>
+      <a href="{{ url_for('admin_rooms_list') }}" class="btn btn-outline-light btn-sm me-2">Back to Rooms</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2>Edit Room: {{ room.number }}</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('admin_edit_room', room_id=room._id) }}">
+    {{ csrf_token() }}
+
+    <div class="mb-3">
+      <label for="number" class="form-label">Room Number</label>
+      <input type="text" class="form-control" id="number" name="number" value="{{ room.number }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="type" class="form-label">Room Type</label>
+      <select class="form-select" id="type" name="type" required>
+        <option value="standard" {% if room.type == 'standard' %}selected{% endif %}>Standard</option>
+        <option value="deluxe" {% if room.type == 'deluxe' %}selected{% endif %}>Deluxe</option>
+        <option value="luxury" {% if room.type == 'luxury' %}selected{% endif %}>Luxury Suite</option>
+        <option value="vip" {% if room.type == 'vip' %}selected{% endif %}>VIP Room</option>
+        <option value="vvip" {% if room.type == 'vvip' %}selected{% endif %}>VVIP Room</option>
+        <option value="normal" {% if room.type == 'normal' %}selected{% endif %}>Normal Room</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label">Price per Night (GHC)</label>
+      <input type="number" class="form-control" id="price" name="price" value="{{ room.price }}" min="0" step="0.01" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="capacity" class="form-label">Capacity</label>
+      <input type="number" class="form-control" id="capacity" name="capacity" value="{{ room.capacity }}" min="1" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="status" class="form-label">Status</label>
+      <select class="form-select" id="status" name="status" required>
+        <option value="Available" {% if room.status == 'Available' %}selected{% endif %}>Available</option>
+        <option value="Booked" {% if room.status == 'Booked' %}selected{% endif %}>Booked</option>
+        <option value="Maintenance" {% if room.status == 'Maintenance' %}selected{% endif %}>Maintenance</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Room</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
